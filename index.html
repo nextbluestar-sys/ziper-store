@@ -1,94 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#5b1028">
-<title>ZIPER | Fashion & Accessories</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061b31">
+<title>ZIPER | Premium Leather & Footwear</title>
 <style>
-:root{--wine:#64132f;--red:#c51f4b;--gold:#d8ad55;--ink:#17151a;--muted:#6d6870;--cream:#fffaf6}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
-a{color:inherit;text-decoration:none}.topline{background:var(--wine);color:#fff;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:1.4px}
-header{position:sticky;top:0;z-index:10;background:#fffdfb;border-bottom:1px solid #eee;box-shadow:0 3px 16px #24101a0b}
-.nav{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:31px;font-weight:950;letter-spacing:-2px;color:#101015}.logo span{color:#e32635}.logo small{display:block;font-size:9px;letter-spacing:5px;text-align:center;color:#555;margin-top:-2px}
-nav{display:flex;gap:25px;font-size:14px;font-weight:700}nav a:hover{color:var(--red)}
-.hero{background:linear-gradient(115deg,#260d1b,#64132f 55%,#9c284a);color:#fff;overflow:hidden}
-.hero-inner{max-width:1200px;margin:auto;min-height:360px;padding:62px 24px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
-.eyebrow{color:#f1cb7a;letter-spacing:3px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(38px,6vw,68px);line-height:.98;margin:15px 0;letter-spacing:-2px}.hero p{color:#f3e7e9;max-width:520px;line-height:1.7}.hero-art{display:flex;justify-content:center;align-items:center}.hero-art img{width:min(100%,390px);max-height:300px;object-fit:cover;object-position:center 35%;border:5px solid #ffffff2a;border-radius:18px;box-shadow:0 22px 60px #0005}
-.btn{display:inline-block;background:var(--gold);color:#2a1720;padding:13px 22px;border-radius:30px;font-weight:800;font-size:13px;margin-top:12px}.btn:hover{filter:brightness(1.07)}
-.wrap{max-width:1200px;margin:auto;padding:55px 22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:22px}.section-head h2{font-size:30px;margin:0}.section-head p{color:var(--muted);margin:7px 0 0;font-size:14px}
-.filters{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 25px}.filter{border:1px solid #e7dce0;background:#fff;padding:10px 16px;border-radius:22px;cursor:pointer;font-weight:700;font-size:13px}.filter.active,.filter:hover{background:var(--wine);color:#fff;border-color:var(--wine)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{border:1px solid #eee4e7;border-radius:16px;overflow:hidden;background:#fff;transition:.2s;box-shadow:0 7px 24px #2d15200a}.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #2d152018}.card img{display:block;width:100%;aspect-ratio:4/4.3;object-fit:cover;background:#f8f1f1}.card-body{padding:17px}.tag{font-size:10px;letter-spacing:1.5px;color:var(--red);font-weight:800;text-transform:uppercase}.card h3{font-size:19px;margin:8px 0}.card p{font-size:13px;color:var(--muted);line-height:1.55;min-height:40px}.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}.gender{font-size:11px;background:#f7edf0;color:var(--wine);padding:7px 10px;border-radius:20px;font-weight:700}.link{font-size:12px;font-weight:800;color:var(--wine)}
-.band{background:var(--cream);border-block:1px solid #f2e8e3}.split{display:grid;grid-template-columns:1fr 1fr;gap:25px}.feature{padding:28px;border-radius:17px;background:#fff;border:1px solid #eee5e1}.feature h3{margin:0 0 9px}.feature p{color:var(--muted);line-height:1.6;font-size:14px}
-.contact{background:#1d1720;color:white}.contact .wrap{display:flex;align-items:center;justify-content:space-between;gap:25px}.contact p{color:#ddd2d8;line-height:1.6}.contact h2{margin:0}
-footer{background:#120e13;color:#cfc5ca;text-align:center;padding:22px;font-size:12px}
-.hidden{display:none!important}
-@media(max-width:800px){.hero-inner{grid-template-columns:1fr;padding:45px 22px}.hero-art img{max-height:240px}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:13px;font-size:12px}}
-@media(max-width:540px){.nav{padding:12px 15px;flex-wrap:wrap}.logo{font-size:26px}nav{width:100%;justify-content:space-between;order:2}.hero h1{font-size:43px}.wrap{padding:38px 15px}.grid{grid-template-columns:1fr 1fr;gap:12px}.card-body{padding:12px}.card h3{font-size:15px}.card p{font-size:12px;min-height:58px}.card-foot{align-items:flex-start;flex-direction:column}.section-head h2{font-size:24px}.split{grid-template-columns:1fr}.contact .wrap{display:block}.card img{aspect-ratio:1/1.15}}
-</style>
-</head>
+:root{--navy:#061b31;--navy2:#0b2945;--gold:#f5c65e;--red:#cf2038;--ink:#111827;--muted:#6b7280;--line:#e8edf2;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input{font:inherit}button{cursor:pointer}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #07192c33}
+.nav{max-width:1440px;margin:auto;min-height:72px;padding:10px 24px;display:flex;align-items:center;gap:26px}
+.brand{font-size:35px;letter-spacing:-2px;font-weight:950;color:white;line-height:.9;white-space:nowrap}.brand b{color:#ed2939}.brand small{display:block;font-size:9px;letter-spacing:4px;text-align:center;margin-top:5px}
+nav{display:flex;align-items:center;gap:20px;flex:1}nav button{border:0;background:none;color:#fff;font-weight:700;font-size:14px;padding:12px 0}nav button:hover{color:var(--gold)}
+.search{display:flex;background:#fff;border-radius:24px;padding:4px 7px 4px 14px;align-items:center;min-width:190px}.search input{border:0;outline:0;width:100%;font-size:13px}.search button{border:0;background:transparent;font-size:20px}
+.nav-actions{display:flex;gap:14px}.iconbtn{border:0;background:transparent;color:white;font-size:22px;position:relative}.count{position:absolute;right:-7px;top:-5px;background:#ed2438;color:white;font-size:10px;border-radius:20px;padding:3px 6px}
+.hero{max-width:1440px;margin:auto;position:relative;min-height:300px;background:linear-gradient(90deg,#f8eee4,#fff 50%,#f7e8de);overflow:hidden;display:grid;grid-template-columns:1fr 1.05fr 1fr;align-items:center;text-align:center;padding:16px 28px}
+.hero-side{height:270px;display:flex;align-items:center;justify-content:center;overflow:hidden}.hero-side img{width:100%;height:100%;object-fit:cover;object-position:center 30%;border-radius:12px}
+.hero-center{padding:10px 16px}.hero-center .brand{font-size:clamp(40px,5vw,72px);color:var(--navy)}.hero-center .brand small{font-size:12px}.hero-center h1{font-family:Georgia,serif;font-size:clamp(23px,3vw,37px);font-style:italic;color:var(--navy);margin:18px 0}.primary{background:var(--navy);color:white;border:0;border-radius:25px;padding:12px 25px;font-weight:800}.primary:hover{background:#123b60}
+.quick{max-width:1320px;margin:-1px auto 14px;background:white;border:1px solid var(--line);border-radius:40px;display:flex;justify-content:space-around;gap:5px;padding:10px 12px;box-shadow:0 4px 18px #12263b12;position:relative;z-index:2;flex-wrap:wrap}
+.quick button{background:white;border:0;border-radius:24px;padding:10px 15px;color:var(--navy);font-weight:750}.quick button.active,.quick button:hover{background:var(--navy);color:white}
+.main{max-width:1440px;margin:auto;padding:8px 16px 24px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px}
+.catalog{min-width:0}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.card{background:#fff;border:1px solid #e7ebf0;border-radius:13px;text-align:center;padding:9px 8px 12px;box-shadow:0 2px 7px #15283c0b;position:relative;min-width:0}
+.photo{height:145px;display:flex;align-items:center;justify-content:center;background:#fff}.photo img{width:100%;height:100%;object-fit:contain}
+.heart{position:absolute;right:10px;top:8px;border:0;background:#ffffffd9;border-radius:50%;font-size:20px;color:var(--navy);width:29px;height:29px}.heart.on{color:#d51e48}
+.sku{display:inline-block;margin-top:6px;background:#eef1f4;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:800;color:#343b44}
+.card h3{font-size:13px;margin:8px 0 4px;line-height:1.25;min-height:32px}.price{color:#c91d31;font-weight:900;font-size:17px}.demo{font-size:9px;color:#888;margin:2px 0 7px}
+.add{border:0;background:var(--navy);color:white;border-radius:20px;padding:8px 12px;font-size:11px;font-weight:800;width:85%}.add:hover{background:#17446d}
+.promo{border-radius:13px;background:linear-gradient(155deg,#061b31,#143d5c 70%,#c38b2e);color:#fff;padding:18px 13px;display:flex;flex-direction:column;justify-content:center;min-height:100%;text-align:center}.promo .brand{font-size:30px}.promo h2{font:italic 30px Georgia,serif;color:var(--gold);line-height:1.1}.promo p{font-size:12px;line-height:1.6}.promo .gold{background:var(--gold);color:var(--navy);border:0;border-radius:25px;padding:11px;font-weight:900}
+.services{background:var(--navy);color:var(--gold);display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap;padding:17px 12px;font-weight:800;font-size:13px}.services span{padding:0 12px;border-right:1px solid #c49d48}.footer{text-align:center;background:#041321;color:#dbe3ea;padding:20px;font-size:12px}
+.drawer{position:fixed;inset:0;background:#0007;z-index:40;display:none;justify-content:flex-end}.drawer.open{display:flex}.panel{background:white;width:min(420px,94vw);height:100%;padding:22px;overflow:auto}.panel-head{display:flex;justify-content:space-between;align-items:center}.panel-head button{border:0;background:none;font-size:24px}.cartline{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.cartline img{width:70px;height:70px;object-fit:contain}.cartline small{display:block;color:var(--muted);margin:5px 0}.cartline button{border:0;background:none;color:#b91c36}.empty{text-align:center;color:var(--muted);padding:50px 10px}
+@media(max-width:1100px){.nav{gap:14px}nav{gap:11px}nav button{font-size:12px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.main{grid-template-columns:minmax(0,1fr) 190px}}
+@media(max-width:760px){.nav{flex-wrap:wrap;padding:10px 14px;gap:10px}.brand{font-size:29px}nav{order:3;width:100%;overflow:auto;flex:0 0 100%;gap:18px}.search{margin-left:auto;flex:1}.hero{grid-template-columns:1fr 1fr;padding:10px;min-height:220px}.hero-side{height:190px}.hero-side:first-child{display:none}.hero-center{grid-column:1;grid-row:1}.hero-side:last-child{grid-column:2;grid-row:1}.hero-center .brand{font-size:38px}.hero-center h1{font-size:21px}.quick{margin:0 8px 10px;border-radius:15px;justify-content:center}.quick button{font-size:11px;padding:9px 10px}.main{display:block;padding:8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:145px}.promo{margin-top:12px;min-height:210px}.services{font-size:11px}}
+@media(max-width:380px){.grid{gap:6px}.card{padding:7px 5px}.photo{height:120px}.card h3{font-size:12px}.price{font-size:15px}.add{font-size:10px}}
+</style></head>
 <body>
-<div class="topline">ZIPER • STYLE THAT MOVES WITH YOU</div>
-<header>
-  <div class="nav">
-    <a class="logo" href="#">ZIPER<span>®</span><small>FASHION & ACCESSORIES</small></a>
-    <nav><a href="#home">Home</a><a href="#collection">Shop Collection</a><a href="#men" onclick="setGender('Men')">Men</a><a href="#women" onclick="setGender('Women')">Women</a><a href="#contact">Contact</a></nav>
-  </div>
-</header>
-<section class="hero" id="home">
- <div class="hero-inner">
-  <div><div class="eyebrow">THE ZIPER COLLECTION</div><h1>Own Your<br><span style="color:#f0c56f">Everyday</span> Style.</h1>
-   <p>Discover footwear and fashion accessories for men and women. Explore the ZIPER collection and find a look that feels like you.</p>
-   <a class="btn" href="#collection">EXPLORE COLLECTION</a>
-  </div>
-  <div class="hero-art"><img src="images/mens-accessories.png" alt="ZIPER men's accessories campaign"></div>
- </div>
-</section>
-<main>
-<section class="wrap" id="collection">
- <div class="section-head"><div><div class="eyebrow" style="color:var(--red)">FIND YOUR STYLE</div><h2>Shop by Category</h2><p>Browse the ZIPER men's and women's collection.</p></div></div>
- <div class="filters" aria-label="Product filters">
-  <button class="filter active" data-gender="All" onclick="setGender('All')">All Products</button>
-  <button class="filter" data-gender="Men" onclick="setGender('Men')">Men</button>
-  <button class="filter" data-gender="Women" onclick="setGender('Women')">Women</button>
-  <button class="filter" data-category="Footwear" onclick="setCategory('Footwear')">Footwear</button>
-  <button class="filter" data-category="Bags" onclick="setCategory('Bags')">Bags</button>
-  <button class="filter" data-category="Accessories" onclick="setCategory('Accessories')">Accessories</button>
- </div>
- <div class="grid" id="productGrid">
-  <article class="card" data-gender="Women" data-category="Footwear"><img src="images/women-footwear.png" alt="ZIPER women's footwear campaign"><div class="card-body"><div class="tag">Women's Collection</div><h3>Women's Footwear</h3><p>Fashion-forward footwear for everyday looks and special occasions.</p><div class="card-foot"><span class="gender">WOMEN</span><a class="link" href="#contact">ENQUIRE →</a></div></div></article>
-  <article class="card" data-gender="Men" data-category="Footwear"><img src="images/men-footwear.png" alt="ZIPER men's footwear campaign"><div class="card-body"><div class="tag">Men's Collection</div><h3>Men's Casual Footwear</h3><p>Easy everyday styles with a clean, confident look.</p><div class="card-foot"><span class="gender">MEN</span><a class="link" href="#contact">ENQUIRE →</a></div></div></article>
-  <article class="card" data-gender="Men" data-category="Footwear"><img src="images/formal-footwear.png" alt="ZIPER men's formal footwear campaign"><div class="card-body"><div class="tag">Men's Collection</div><h3>Formal Footwear</h3><p>Smart formal styles for work, occasions and celebrations.</p><div class="card-foot"><span class="gender">MEN</span><a class="link" href="#contact">ENQUIRE →</a></div></div></article>
-  <article class="card" data-gender="Women" data-category="Bags"><img src="images/leather-handbags.png" alt="ZIPER leather handbags campaign"><div class="card-body"><div class="tag">Women's Collection</div><h3>Leather Handbags</h3><p>Elegant handbag styles designed to complement your look.</p><div class="card-foot"><span class="gender">WOMEN</span><a class="link" href="#contact">ENQUIRE →</a></div></div></article>
-  <article class="card" data-gender="Women" data-category="Accessories"><img src="images/women-purses-wallets.png" alt="ZIPER women's purses and wallets campaign"><div class="card-body"><div class="tag">Women's Collection</div><h3>Purses & Wallets</h3><p>Compact everyday essentials with stylish details.</p><div class="card-foot"><span class="gender">WOMEN</span><a class="link" href="#contact">ENQUIRE →</a></div></div></article>
-  <article class="card" data-gender="Women" data-category="Bags"><img src="images/ladies-sling-bags.png" alt="ZIPER ladies sling bags campaign"><div class="card-body"><div class="tag">Women's Collection</div><h3>Ladies Sling Bags</h3><p>Versatile crossbody styles for days out and daily use.</p><div class="card-foot"><span class="gender">WOMEN</span><a class="link" href="#contact">ENQUIRE →</a></div></div></article>
-  <article class="card" data-gender="Men" data-category="Accessories"><img src="images/mens-accessories.png" alt="ZIPER men's accessories campaign"><div class="card-body"><div class="tag">Men's Collection</div><h3>Men's Accessories</h3><p>Wallets, belts, card holders and everyday essentials.</p><div class="card-foot"><span class="gender">MEN</span><a class="link" href="#contact">ENQUIRE →</a></div></div></article>
- </div>
- <p id="emptyState" class="hidden" style="text-align:center;color:var(--muted);padding:30px">No products in this filter yet.</p>
-</section>
-<section class="band" id="men"><div class="wrap"><div class="section-head"><div><h2>Made for Him & Her</h2><p>Explore dedicated collections for every style.</p></div></div>
- <div class="split"><div class="feature"><h3>Men's Collection</h3><p>Discover casual and formal footwear, wallets, belts and useful everyday accessories.</p><a class="link" href="#collection" onclick="setGender('Men')">SHOP MEN →</a></div><div class="feature" id="women"><h3>Women's Collection</h3><p>Explore women's footwear, leather handbags, purses, wallets and sling bags.</p><a class="link" href="#collection" onclick="setGender('Women')">SHOP WOMEN →</a></div></div>
-</div></section>
-<section class="contact" id="contact"><div class="wrap"><div><h2>Looking for a ZIPER product?</h2><p>Contact us for product details, availability and pricing.<br><small>This starter catalogue does not yet process orders or payments.</small></p></div><a class="btn" href="mailto:YOUR-EMAIL@example.com?subject=ZIPER%20Product%20Enquiry">EMAIL ENQUIRY</a></div></section>
-</main>
-<footer>© <span id="year"></span> ZIPER. All rights reserved. <br>Fashion & Accessories for Men and Women.</footer>
+<header><div class="nav"><a class="brand" href="#">ZIPER<b>®</b><small>PREMIUM LEATHER</small></a>
+<nav><button onclick="filter('All')">⌂ Home</button><button onclick="filter('Men')">Men⌄</button><button onclick="filter('Women')">Women⌄</button><button onclick="filter('Accessories')">Accessories⌄</button><button onclick="filter('Bags')">Bags⌄</button><button onclick="filter('New')">New Arrivals</button><button onclick="document.getElementById('about').scrollIntoView()">About Us</button><button onclick="document.getElementById('contact').scrollIntoView()">Contact</button></nav>
+<div class="search"><input id="search" placeholder="Search products..." oninput="render()"><button aria-label="Search">⌕</button></div><div class="nav-actions"><button class="iconbtn" aria-label="Wishlist" onclick="showWishlist()">♡</button><button class="iconbtn" aria-label="Cart" onclick="openCart()">🛒<span class="count" id="cartCount">0</span></button></div></div></header>
+<section class="hero"><div class="hero-side"><img src="images/mens-accessories-banner.jpg" alt="ZIPER men's accessories campaign"></div><div class="hero-center"><div class="brand">ZIPER<small>PREMIUM LEATHER</small></div><h1>Step into<br>Style & Confidence</h1><button class="primary" onclick="document.getElementById('products').scrollIntoView()">Shop Now →</button></div><div class="hero-side"><img src="images/womens-bags-banner.jpg" alt="ZIPER women's bags campaign"></div></section>
+<div class="quick"><button class="active" onclick="filter('All')">▦ All Products</button><button onclick="filter('Men Footwear')">👞 Men Footwear</button><button onclick="filter('Women Footwear')">👠 Women Footwear</button><button onclick="filter('Men Accessories')">▣ Men's Accessories</button><button onclick="filter('Women's Bags')">♧ Women's Bags</button><button onclick="filter('Gift')">♔ Gift Collection</button></div>
+<main class="main" id="products"><section class="catalog"><div class="grid" id="grid"></div><p id="none" class="empty" hidden>No matching products. Try another search or category.</p></section><aside class="promo"><div class="brand">ZIPER<b>®</b><small>PREMIUM LEATHER</small></div><h2>Upgrade<br>Your Style</h2><p>Premium quality<br>Trendy designs<br>Long lasting style<br>Everyday essentials</p><button class="gold" onclick="filter('All')">Shop Now →</button></aside></main>
+<section class="services"><span>🚚 Free Shipping (All India)</span><span>🛡 Secure Payments</span><span>↻ Easy Returns</span><span>♔ Perfect Gift</span><span>☎ 24×7 Support</span></section>
+<section id="about" style="max-width:1200px;margin:auto;padding:25px 18px;text-align:center"><h2>ZIPER — Fashion for Every You...</h2><p style="color:#6b7280">A curated catalogue of footwear, bags and accessories for men and women.</p></section>
+<section id="contact" style="text-align:center;padding:20px;background:#fff"><b>Product enquiries</b><p>Contact ZIPER for product details, availability and current pricing.</p><a href="mailto:YOUR-EMAIL@example.com" style="color:#0b2945;font-weight:800">Email ZIPER</a></section>
+<footer class="footer">© <span id="year"></span> ZIPER. All rights reserved. | Premium Leather & Footwear</footer>
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeCart()"><div class="panel"><div class="panel-head"><h2 id="panelTitle">Your Cart</h2><button onclick="closeCart()">×</button></div><div id="cartItems"></div><div id="cartTotal"></div></div></div>
 <script>
-let activeGender='All', activeCategory='All';
-function updateFilters(){
- document.querySelectorAll('.card').forEach(card=>{
-  const genderOk=activeGender==='All'||card.dataset.gender===activeGender;
-  const categoryOk=activeCategory==='All'||card.dataset.category===activeCategory;
-  card.classList.toggle('hidden',!(genderOk&&categoryOk));
- });
- document.getElementById('emptyState').classList.toggle('hidden',document.querySelectorAll('.card:not(.hidden)').length>0);
- document.querySelectorAll('.filter').forEach(btn=>{
-  const g=btn.dataset.gender, c=btn.dataset.category;
-  btn.classList.toggle('active',(g&&g===activeGender)||(c&&c===activeCategory)||(g==='All'&&activeGender==='All'&&activeCategory==='All'));
- });
-}
-function setGender(g){activeGender=g;activeCategory='All';updateFilters();}
-function setCategory(c){activeCategory=activeCategory===c?'All':c;activeGender='All';updateFilters();}
-document.getElementById('year').textContent=new Date().getFullYear();
-</script>
-</body></html>
+const products=[{"sku": "ZIP-MF-001", "name": "Men's Formal Shoes", "gender": "Men", "category": "Men Footwear", "color": "Black", "price": "₹2,499", "image": "images/products/zip-mf-001.jpg"}, {"sku": "ZIP-MF-002", "name": "Men's Casual Sneakers", "gender": "Men", "category": "Men Footwear", "color": "Tan", "price": "₹1,999", "image": "images/products/zip-mf-002.jpg"}, {"sku": "ZIP-MF-003", "name": "Men's Sports Shoes", "gender": "Men", "category": "Men Footwear", "color": "Navy", "price": "₹1,799", "image": "images/products/zip-mf-003.jpg"}, {"sku": "ZIP-MF-004", "name": "Men's Loafers", "gender": "Men", "category": "Men Footwear", "color": "Black", "price": "₹2,299", "image": "images/products/zip-mf-004.jpg"}, {"sku": "ZIP-MA-001", "name": "Men's Leather Wallet", "gender": "Men", "category": "Men's Accessories", "color": "Brown", "price": "₹1,299", "image": "images/products/zip-ma-001.jpg"}, {"sku": "ZIP-MA-002", "name": "Men's Leather Belt", "gender": "Men", "category": "Men's Accessories", "color": "Black", "price": "₹999", "image": "images/products/zip-ma-002.jpg"}, {"sku": "ZIP-MA-003", "name": "Men's Card Holder", "gender": "Men", "category": "Men's Accessories", "color": "Black", "price": "₹699", "image": "images/products/zip-ma-003.jpg"}, {"sku": "ZIP-MA-004", "name": "Men's Key Holder", "gender": "Men", "category": "Men's Accessories", "color": "Brown", "price": "₹799", "image": "images/products/zip-ma-004.jpg"}, {"sku": "ZIP-WF-001", "name": "Women's Party Sandals", "gender": "Women", "category": "Women Footwear", "color": "Rose Gold", "price": "₹1,899", "image": "images/products/zip-wf-001.jpg"}, {"sku": "ZIP-WF-002", "name": "Women's Flats", "gender": "Women", "category": "Women Footwear", "color": "Beige", "price": "₹1,699", "image": "images/products/zip-wf-002.jpg"}, {"sku": "ZIP-WF-003", "name": "Women's Ballerina Flats", "gender": "Women", "category": "Women Footwear", "color": "Pink", "price": "₹1,399", "image": "images/products/zip-wf-003.jpg"}, {"sku": "ZIP-WF-004", "name": "Women's Casual Sneakers", "gender": "Women", "category": "Women Footwear", "color": "White", "price": "₹1,999", "image": "images/products/zip-wf-004.jpg"}, {"sku": "ZIP-WB-001", "name": "Women's Leather Handbag", "gender": "Women", "category": "Women's Bags", "color": "Rose Pink", "price": "₹2,499", "image": "images/products/zip-wb-001.jpg"}, {"sku": "ZIP-WB-002", "name": "Women's Sling Bag", "gender": "Women", "category": "Women's Bags", "color": "Emerald Green", "price": "₹1,999", "image": "images/products/zip-wb-002.jpg"}, {"sku": "ZIP-WB-003", "name": "Women's Quilted Shoulder Bag", "gender": "Women", "category": "Women's Bags", "color": "Black", "price": "₹2,299", "image": "images/products/zip-wb-003.jpg"}, {"sku": "ZIP-WB-004", "name": "Women's Classic Tote Bag", "gender": "Women", "category": "Women's Bags", "color": "Beige", "price": "₹2,199", "image": "images/products/zip-wb-004.jpg"}, {"sku": "ZIP-WA-001", "name": "Women's Zip Wallet", "gender": "Women", "category": "Women's Accessories", "color": "Burgundy", "price": "₹1,099", "image": "images/products/zip-wa-001.jpg"}, {"sku": "ZIP-WA-002", "name": "Women's Compact Wallet", "gender": "Women", "category": "Women's Accessories", "color": "Lilac", "price": "₹999", "image": "images/products/zip-wa-002.jpg"}, {"sku": "ZIP-WB-005", "name": "Women's Crossbody Bag", "gender": "Women", "category": "Women's Bags", "color": "Tan", "price": "₹1,799", "image": "images/products/zip-wb-005.jpg"}, {"sku": "ZIP-WB-006", "name": "Women's Evening Clutch", "gender": "Women", "category": "Women's Bags", "color": "Black", "price": "₹1,499", "image": "images/products/zip-wb-006.jpg"}];
+let active='All',cart=[],wishlist=[];
+const money=p=>p.price;
+function matches(p){let q=document.getElementById('search').value.toLowerCase();let category=active==='All'||p.gender===active||p.category===active||p.category.includes(active)||(active==='Accessories'&&p.category.includes('Accessories'))||(active==='Bags'&&p.category.includes('Bags'))||(active==='New');return category&&(!q||(p.name+' '+p.sku+' '+p.category+' '+p.color).toLowerCase().includes(q));}
+function render(){let list=products.filter(matches);document.getElementById('grid').innerHTML=list.map(p=>`<article class="card"><button class="heart ${wishlist.includes(p.sku)?'on':''}" onclick="toggleWish('${p.sku}')" aria-label="Add to wishlist">${wishlist.includes(p.sku)?'♥':'♡'}</button><div class="photo"><img src="${p.image}" alt="${p.name}" loading="lazy"></div><span class="sku">SKU: ${p.sku}</span><h3>${p.name}</h3><div class="price">${money(p)}</div><div class="demo">Indicative demo price</div><button class="add" onclick="addCart('${p.sku}')">🛒 Add to Cart</button></article>`).join('');document.getElementById('none').hidden=list.length>0;document.querySelectorAll('.quick button').forEach(b=>b.classList.toggle('active',b.textContent.includes(active)||active==='All'&&b.textContent.includes('All Products')));}
+function filter(v){active=v;render();document.getElementById('products').scrollIntoView({behavior:'smooth'});}
+function addCart(sku){let item=cart.find(x=>x.sku===sku);if(item)item.qty++;else cart.push({sku,qty:1});document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0);}
+function toggleWish(sku){wishlist.includes(sku)?wishlist=wishlist.filter(x=>x!==sku):wishlist.push(sku);render();}
+function showWishlist(){active='All';render();document.getElementById('grid').innerHTML=products.filter(p=>wishlist.includes(p.sku)).map(p=>`<article class="card"><div class="photo"><img src="${p.image}"></div><span class="sku">SKU: ${p.sku}</span><h3>${p.name}</h3><div class="price">${p.price}</div><button class="add" onclick="addCart('${p.sku}')">Add to Cart</button></article>`).join('')||'<p class="empty">Your wishlist is empty.</p>';document.getElementById('products').scrollIntoView();}
+function openCart(){document.getElementById('panelTitle').textContent='Your Cart';let items=cart.map(x=>{let p=products.find(y=>y.sku===x.sku);return `<div class="cartline"><img src="${p.image}"><div><b>${p.name}</b><small>${p.sku} · ${p.price} · Qty ${x.qty}</small><button onclick="removeCart('${p.sku}')">Remove</button></div></div>`}).join('');document.getElementById('cartItems').innerHTML=items||'<p class="empty">Your cart is empty.</p>';document.getElementById('cartTotal').innerHTML=cart.length?'<p style="font-size:12px;color:#777">Demo cart only — checkout and payment are not connected.</p>':'';document.getElementById('drawer').classList.add('open');}
+function removeCart(sku){cart=cart.filter(x=>x.sku!==sku);document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0);openCart();}
+function closeCart(){document.getElementById('drawer').classList.remove('open');}
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script></body></html>
