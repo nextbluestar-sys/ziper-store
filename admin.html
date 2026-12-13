@@ -72,7 +72,22 @@
       if(check.error)throw new Error('Signed in, but admin permission check failed: '+check.error.message);
       if(!check.data)throw new Error('This email can sign in, but it is not registered in ZIPER admin_users.');
       show('Login successful. Opening dashboard…',true);
-      window.location.reload();
+      document.getElementById('login').style.display='none';
+      document.getElementById('app').style.display='block';
+      document.getElementById('adminEmail').textContent=result.data.user.email||email;
+      if(typeof window.showView==='function')window.showView('dashboard');
+      /* Populate dashboard counters without a page reload. */
+      Promise.all([
+        sb.from('products').select('*',{count:'exact',head:true}),
+        sb.from('promotions').select('*',{count:'exact',head:true}).eq('is_active',true),
+        sb.from('banners').select('*',{count:'exact',head:true}).eq('is_active',true),
+        sb.from('products').select('*',{count:'exact',head:true}).lte('stock',5)
+      ]).then(function(rows){
+        ['statProducts','statPromos','statBanners','statStock'].forEach(function(id,i){
+          var el=document.getElementById(id);if(el)el.textContent=rows[i].error?'—':(rows[i].count||0);
+        });
+      }).catch(function(){});
+      show('Dashboard opened successfully.',true);
     }catch(err){
       show(err&&err.message?err.message:'Login failed. Please try again.');
       try{var c=client();await c.auth.signOut();}catch(ignore){}
