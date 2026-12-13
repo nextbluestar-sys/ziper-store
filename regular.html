@@ -38,6 +38,11 @@ nav{display:flex;align-items:center;gap:20px;flex:1}nav button{border:0;backgrou
 .collection-hero .hero-cta a.alt{background:#fff;color:#061b31}
 .switch-link{color:#fff!important;border:1px solid #ffffff66;border-radius:22px;padding:9px 13px!important}
 @media(max-width:760px){.collection-hero{min-height:220px}.collection-hero img{min-height:220px;max-height:270px;object-fit:cover}.collection-hero .hero-cta{left:4%;bottom:7%;gap:7px}.collection-hero .hero-cta a{font-size:11px;padding:9px 13px}}
+
+/* Keep collection banners fully unobstructed: action buttons sit below the image. */
+.collection-hero .hero-cta{position:static;left:auto;bottom:auto;justify-content:center;align-items:center;padding:16px 14px;background:#fff;box-shadow:0 4px 14px #07192c12}
+.collection-hero .hero-cta a{box-shadow:none}
+@media(max-width:760px){.collection-hero .hero-cta{position:static;left:auto;bottom:auto;justify-content:center;padding:12px 8px;gap:8px}.collection-hero .hero-cta a{font-size:11px;padding:10px 13px}}
 </style></head>
 <body>
 <header><div class="nav"><a href="#" aria-label="ZIPER home"><img class="brand brand-img" src="images/logo.jpg" alt="ZIPER"></a>

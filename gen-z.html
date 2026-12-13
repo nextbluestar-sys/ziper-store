@@ -54,7 +54,12 @@ nav{display:flex;align-items:center;gap:20px;flex:1}nav button{border:0;backgrou
  .price{color:#e52f78}
  .collection-hero .hero-cta a{background:#c6ff36;color:#171426}
  .collection-hero .hero-cta a.alt{background:#fff;color:#171426}
- </style></head>
+ 
+/* Keep collection banners fully unobstructed: action buttons sit below the image. */
+.collection-hero .hero-cta{position:static;left:auto;bottom:auto;justify-content:center;align-items:center;padding:16px 14px;background:#fff;box-shadow:0 4px 14px #07192c12}
+.collection-hero .hero-cta a{box-shadow:none}
+@media(max-width:760px){.collection-hero .hero-cta{position:static;left:auto;bottom:auto;justify-content:center;padding:12px 8px;gap:8px}.collection-hero .hero-cta a{font-size:11px;padding:10px 13px}}
+</style></head>
 <body>
 <header><div class="nav"><a href="#" aria-label="ZIPER home"><img class="brand brand-img" src="images/logo.jpg" alt="ZIPER"></a>
 <nav><button onclick="filter('All')">⌂ Home</button><a class="switch-link" href="regular.html">REGULAR</a><button onclick="filter('Men')">Men⌄</button><button onclick="filter('Women')">Women⌄</button><button onclick="filter('Accessories')">Accessories⌄</button><button onclick="filter('Bags')">Bags⌄</button><button onclick="filter('New')">New Arrivals</button><button onclick="document.getElementById('about').scrollIntoView()">About Us</button><button onclick="document.getElementById('contact').scrollIntoView()">Contact</button></nav>
