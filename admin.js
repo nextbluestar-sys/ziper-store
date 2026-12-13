@@ -163,11 +163,22 @@
   }
   async function openForm(type,id){
     activeType=type;editingId=id||null;const cfg=configs[type];if(!cfg)return;
-    let item={};if(id){const {data,error}=await client.from(cfg.table).select('*').eq('id',id).single();if(error){alert(error.message);return;}item=data;}
-    if(type==='products')await ensureCategories();
+    const modal=$('modal'),fields=$('formFields');
     $('modalTitle').textContent=(id?'Edit ':'Add ')+cfg.title;
-    $('formFields').innerHTML=cfg.fields.map(f=>inputFor(f,item[f[0]])).join('');
-    $('modal').classList.add('open');
+    fields.innerHTML='<p class="hint">Preparing form…</p>';
+    modal.classList.add('open');
+    try{
+      let item={};
+      if(id){const {data,error}=await client.from(cfg.table).select('*').eq('id',id).single();if(error)throw error;item=data;}
+      if(type==='products'){
+        try{await ensureCategories();}
+        catch(categoryError){console.error('Category list unavailable:',categoryError);categoriesCache=[];}
+      }
+      fields.innerHTML=cfg.fields.map(f=>inputFor(f,item[f[0]])).join('');
+      const prior=modal.querySelector('.form-open-error');if(prior)prior.remove();
+    }catch(error){
+      fields.innerHTML='<p class="section-load-error" style="padding:12px;background:#fff1f2;color:#9f1239;border-radius:8px">Could not prepare this form: '+esc(error.message||'Unknown error')+'</p>';
+    }
   }
   window.openForm=openForm;window.closeModal=()=>{$('modal').classList.remove('open');$('itemForm').reset();};
   window.editItem=(type,id)=>openForm(type,id);
