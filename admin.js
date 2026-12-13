@@ -105,32 +105,38 @@
     }
   });
   window.showView=(view)=>{
-    const allowed=['dashboard','products','categories','banners','promotions','settings'];
-    if(!allowed.includes(view))return;
-    document.querySelectorAll('.view').forEach(v=>{
-      const selected=v.id==='view-'+view;
-      v.classList.toggle('active',selected);
-      v.style.display=selected?'block':'none';
-      v.setAttribute('aria-hidden',selected?'false':'true');
+    const titles={dashboard:'Dashboard',products:'Products',categories:'Categories',banners:'Banners',promotions:'Promotions & Offers',settings:'Store Settings'};
+    if(!Object.prototype.hasOwnProperty.call(titles,view)) return false;
+    const sections=Array.from(document.querySelectorAll('main.main .content > section.view'));
+    sections.forEach(section=>{
+      const selected=section.id==='view-'+view;
+      section.hidden=!selected;
+      section.classList.toggle('active',selected);
+      section.style.setProperty('display',selected?'block':'none','important');
+      section.setAttribute('aria-hidden',selected?'false':'true');
     });
-    document.querySelectorAll('.navbtn[data-view]').forEach(b=>{
-      const selected=b.dataset.view===view;
-      b.classList.toggle('active',selected);
-      b.setAttribute('aria-current',selected?'page':'false');
+    document.querySelectorAll('.sidebar button[data-view]').forEach(button=>{
+      const selected=button.dataset.view===view;
+      button.classList.toggle('active',selected);
+      if(selected) button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
     });
-    $('pageTitle').textContent=({dashboard:'Dashboard',products:'Products',categories:'Categories',banners:'Banners',promotions:'Promotions & Offers',settings:'Store Settings'})[view];
+    const heading=document.getElementById('pageTitle');
+    if(heading) heading.textContent=titles[view];
+    document.documentElement.setAttribute('data-admin-view',view);
     const loaders={products:loadProducts,categories:loadCategories,banners:loadBanners,promotions:loadPromotions,settings:loadSettings};
-    if(loaders[view])Promise.resolve(loaders[view]()).catch(err=>console.error('ZIPER section load failed:',err));
-    window.scrollTo({top:0,behavior:'instant'});
+    if(loaders[view]) Promise.resolve().then(()=>loaders[view]()).catch(error=>{
+      console.error('ZIPER section load failed:',error);
+      const target=document.getElementById('view-'+view);
+      if(target){
+        let notice=target.querySelector('.section-load-error');
+        if(!notice){notice=document.createElement('p');notice.className='section-load-error';notice.style.cssText='padding:12px;background:#fff1f2;color:#9f1239;border-radius:8px';target.prepend(notice);}
+        notice.textContent='This section opened, but its data could not load: '+(error?.message||'Unknown error');
+      }
+    });
+    window.scrollTo(0,0);
+    return true;
   };
-  // Capture taps on the entire navigation item, including its icon and label.
-  document.addEventListener('click',event=>{
-    const button=event.target.closest('.navbtn[data-view]');
-    if(!button)return;
-    event.preventDefault();
-    event.stopPropagation();
-    window.showView(button.dataset.view);
-  },true);
   async function count(table,filter){let q=client.from(table).select('*',{count:'exact',head:true});if(filter)q=filter(q);const {count,error}=await q;if(error)throw error;return count||0;}
   async function refreshDashboard(){
     try{const [p,o,b,low]=await Promise.all([count('products'),count('promotions',q=>q.eq('is_active',true)),count('banners',q=>q.eq('is_active',true)),count('products',q=>q.lte('stock',5))]);$('statProducts').textContent=p;$('statPromos').textContent=o;$('statBanners').textContent=b;$('statStock').textContent=low;}
