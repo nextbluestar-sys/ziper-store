@@ -1,6 +1,23 @@
 (() => {
-  const client = window.supabase.createClient(window.ZIPER_SUPABASE_URL, window.ZIPER_SUPABASE_KEY);
   const $ = (id) => document.getElementById(id);
+  const loginForm = $('loginForm');
+  const loginMsg = $('loginMsg');
+  const setLoginStatus = (text, kind='error') => {
+    if (!loginMsg) return;
+    loginMsg.textContent = text;
+    loginMsg.style.color = kind === 'success' ? '#137547' : kind === 'info' ? '#344054' : '#c9273d';
+  };
+  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+    setLoginStatus('Could not load the sign-in service. Refresh this page or try another network.');
+    return;
+  }
+  if (!window.ZIPER_SUPABASE_URL || !window.ZIPER_SUPABASE_KEY) {
+    setLoginStatus('Store connection is missing. Please contact the site administrator.');
+    return;
+  }
+  const client = window.supabase.createClient(window.ZIPER_SUPABASE_URL, window.ZIPER_SUPABASE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
   let currentUser = null, activeType = '', editingId = null, categoriesCache = [];
   const configs = {
     products: {table:'products',title:'Product',fields:[
@@ -23,13 +40,70 @@
     return data;
   }
   async function boot(user){
-    try{await verifyAdmin(user);currentUser=user;$('login').style.display='none';$('app').style.display='block';$('adminEmail').textContent=user.email||'';await refreshDashboard();showView('dashboard');}
-    catch(e){$('login').style.display='grid';$('app').style.display='none';message('loginMsg',e.message);await client.auth.signOut();}
+    try {
+      if (!user) throw new Error('Sign-in did not return an account. Please try again.');
+      await verifyAdmin(user);
+      currentUser=user;
+      $('login').style.display='none';
+      $('app').style.display='block';
+      $('adminEmail').textContent=user.email||'';
+      await refreshDashboard();
+      showView('dashboard');
+    } catch(e) {
+      $('login').style.display='grid';
+      $('app').style.display='none';
+      setLoginStatus(e?.message || 'Your account could not be verified for admin access.');
+      try { await client.auth.signOut(); } catch (_) {}
+    }
   }
-  $('loginForm').addEventListener('submit',async e=>{e.preventDefault();message('loginMsg','Signing in…');const {data,error}=await client.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error){message('loginMsg',error.message);return;}await boot(data.user);});
+  loginForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const button=loginForm.querySelector('button[type="submit"]');
+    if(button.disabled) return;
+    button.disabled=true;
+    button.textContent='Signing in…';
+    setLoginStatus('Connecting securely…','info');
+    try {
+      const email=$('loginEmail').value.trim();
+      const password=$('loginPassword').value;
+      if(!email || !password) throw new Error('Enter your email address and password.');
+      const {data,error}=await client.auth.signInWithPassword({email,password});
+      if(error) throw error;
+      if(!data?.user) throw new Error('Authentication returned no user. Please try again.');
+      setLoginStatus('Signed in. Checking administrator access…','info');
+      await boot(data.user);
+    } catch(err) {
+      setLoginStatus(err?.message || 'Sign-in failed. Please refresh and try again.');
+    } finally {
+      button.disabled=false;
+      button.textContent='Sign in securely';
+    }
+  });
+  const resetButton=$('resetPasswordBtn');
+  if(resetButton) resetButton.addEventListener('click', async () => {
+    const email=$('loginEmail').value.trim();
+    if(!email){setLoginStatus('Enter your admin email address first.');$('loginEmail').focus();return;}
+    resetButton.disabled=true;
+    setLoginStatus('Sending password reset email…','info');
+    try {
+      const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+      if(error) throw error;
+      setLoginStatus('If this email is registered, a password reset link has been sent. Check your inbox and spam folder.','success');
+    } catch(err) {
+      setLoginStatus(err?.message || 'Could not send the reset email.');
+    } finally { resetButton.disabled=false; }
+  });
   $('logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();currentUser=null;$('app').style.display='none';$('login').style.display='grid';});
-  client.auth.getSession().then(({data})=>{if(data.session)boot(data.session.user);});
-  client.auth.onAuthStateChange((_event,session)=>{if(!session){$('app').style.display='none';$('login').style.display='grid';}});
+  client.auth.getSession().then(({data,error})=>{
+    if(error) setLoginStatus(error.message);
+    else if(data?.session) boot(data.session.user);
+  }).catch(err=>setLoginStatus(err?.message || 'Could not check the existing sign-in session.'));
+  client.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_OUT' || !session) {
+      $('app').style.display='none';
+      $('login').style.display='grid';
+    }
+  });
   window.showView=(view)=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));document.querySelectorAll('.navbtn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('pageTitle').textContent=({dashboard:'Dashboard',products:'Products',categories:'Categories',banners:'Banners',promotions:'Promotions & Offers',settings:'Store Settings'})[view]||view;if(view==='products')loadProducts();if(view==='categories')loadCategories();if(view==='banners')loadBanners();if(view==='promotions')loadPromotions();if(view==='settings')loadSettings();};
   document.querySelectorAll('.navbtn[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
   async function count(table,filter){let q=client.from(table).select('*',{count:'exact',head:true});if(filter)q=filter(q);const {count,error}=await q;if(error)throw error;return count||0;}
