@@ -40,4 +40,53 @@
 <script>
 (function(){var form=document.getElementById('loginForm'),msg=document.getElementById('loginMsg'),btn=form&&form.querySelector('[type="submit"]');if(btn)btn.addEventListener('click',function(){if(msg&&msg.textContent==='Your secure admin sign-in')msg.textContent='Sign-in request received. Connecting…';});window.addEventListener('error',function(e){if(msg&&e.target&&e.target.tagName==='SCRIPT')msg.textContent='A sign-in component failed to load. Check your connection and refresh.';},true);})();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.getElementById('loginMsg').textContent='Could not load the secure sign-in library. Check your internet connection.'"></script><script src="supabase-config.js?v=login-rebuild-1" onerror="document.getElementById('loginMsg').textContent='Store connection file could not load. Please refresh.'"></script><script src="admin.js?v=login-rebuild-1" onerror="document.getElementById('loginMsg').textContent='Admin sign-in code could not load. Please refresh.'"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.getElementById('loginMsg').textContent='Could not load the secure sign-in library. Check your internet connection.'"></script><script src="supabase-config.js?v=login-rebuild-1" onerror="document.getElementById('loginMsg').textContent='Store connection file could not load. Please refresh.'"></script><script src="admin.js?v=login-fix-2" onerror="document.getElementById('loginMsg').textContent='Admin sign-in code could not load. Please refresh.'"></script><script>
+/* Independent login handler: captures the form before other scripts can swallow submission. */
+(function(){
+  var form=document.getElementById('loginForm');
+  var status=document.getElementById('loginMsg');
+  var submit=form&&form.querySelector('button[type="submit"]');
+  var reset=document.getElementById('resetPasswordBtn');
+  function show(text,ok){if(status){status.textContent=text;status.style.color=ok?'#137547':'#c9273d';}}
+  function client(){
+    if(!window.supabase||!window.supabase.createClient)throw new Error('Secure sign-in library did not load. Refresh the page or change network.');
+    if(!window.ZIPER_SUPABASE_URL||!window.ZIPER_SUPABASE_KEY)throw new Error('Store connection is missing. Please contact the site administrator.');
+    return window.supabase.createClient(window.ZIPER_SUPABASE_URL,window.ZIPER_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  }
+  if(form)document.addEventListener('submit',async function(e){
+    if(e.target!==form)return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    if(submit&&submit.disabled)return;
+    var email=document.getElementById('loginEmail').value.trim();
+    var password=document.getElementById('loginPassword').value;
+    if(!email||!password){show('Enter your admin email and password.');return;}
+    if(submit){submit.disabled=true;submit.textContent='Checking sign-in…';}
+    show('Connecting to ZIPER securely…',true);
+    try{
+      var sb=client();
+      var result=await sb.auth.signInWithPassword({email:email,password:password});
+      if(result.error)throw result.error;
+      if(!result.data||!result.data.user)throw new Error('Sign-in returned no user. Please try again.');
+      show('Signed in. Verifying administrator access…',true);
+      var check=await sb.from('admin_users').select('role').eq('user_id',result.data.user.id).maybeSingle();
+      if(check.error)throw new Error('Signed in, but admin permission check failed: '+check.error.message);
+      if(!check.data)throw new Error('This email can sign in, but it is not registered in ZIPER admin_users.');
+      show('Login successful. Opening dashboard…',true);
+      window.location.reload();
+    }catch(err){
+      show(err&&err.message?err.message:'Login failed. Please try again.');
+      try{var c=client();await c.auth.signOut();}catch(ignore){}
+    }finally{
+      if(submit){submit.disabled=false;submit.textContent='Sign in to dashboard →';}
+    }
+  },true);
+  if(reset)reset.addEventListener('click',async function(){
+    var email=document.getElementById('loginEmail').value.trim();
+    if(!email){show('Enter your admin email first.');document.getElementById('loginEmail').focus();return;}
+    reset.disabled=true;show('Sending password reset link…',true);
+    try{var sb=client();var out=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});if(out.error)throw out.error;show('If this email is registered, a reset link has been sent. Check inbox and spam.',true);}
+    catch(err){show(err&&err.message?err.message:'Could not send reset email.');}
+    finally{reset.disabled=false;}
+  });
+})();
+</script></body></html>
