@@ -104,8 +104,33 @@
       $('login').style.display='grid';
     }
   });
-  window.showView=(view)=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));document.querySelectorAll('.navbtn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('pageTitle').textContent=({dashboard:'Dashboard',products:'Products',categories:'Categories',banners:'Banners',promotions:'Promotions & Offers',settings:'Store Settings'})[view]||view;if(view==='products')loadProducts();if(view==='categories')loadCategories();if(view==='banners')loadBanners();if(view==='promotions')loadPromotions();if(view==='settings')loadSettings();};
-  document.querySelectorAll('.navbtn[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+  window.showView=(view)=>{
+    const allowed=['dashboard','products','categories','banners','promotions','settings'];
+    if(!allowed.includes(view))return;
+    document.querySelectorAll('.view').forEach(v=>{
+      const selected=v.id==='view-'+view;
+      v.classList.toggle('active',selected);
+      v.style.display=selected?'block':'none';
+      v.setAttribute('aria-hidden',selected?'false':'true');
+    });
+    document.querySelectorAll('.navbtn[data-view]').forEach(b=>{
+      const selected=b.dataset.view===view;
+      b.classList.toggle('active',selected);
+      b.setAttribute('aria-current',selected?'page':'false');
+    });
+    $('pageTitle').textContent=({dashboard:'Dashboard',products:'Products',categories:'Categories',banners:'Banners',promotions:'Promotions & Offers',settings:'Store Settings'})[view];
+    const loaders={products:loadProducts,categories:loadCategories,banners:loadBanners,promotions:loadPromotions,settings:loadSettings};
+    if(loaders[view])Promise.resolve(loaders[view]()).catch(err=>console.error('ZIPER section load failed:',err));
+    window.scrollTo({top:0,behavior:'instant'});
+  };
+  // Capture taps on the entire navigation item, including its icon and label.
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('.navbtn[data-view]');
+    if(!button)return;
+    event.preventDefault();
+    event.stopPropagation();
+    window.showView(button.dataset.view);
+  },true);
   async function count(table,filter){let q=client.from(table).select('*',{count:'exact',head:true});if(filter)q=filter(q);const {count,error}=await q;if(error)throw error;return count||0;}
   async function refreshDashboard(){
     try{const [p,o,b,low]=await Promise.all([count('products'),count('promotions',q=>q.eq('is_active',true)),count('banners',q=>q.eq('is_active',true)),count('products',q=>q.lte('stock',5))]);$('statProducts').textContent=p;$('statPromos').textContent=o;$('statBanners').textContent=b;$('statStock').textContent=low;}
