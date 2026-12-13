@@ -5,7 +5,7 @@
   const configs = {
     products: {table:'products',title:'Product',fields:[
       ['sku','SKU','text',true],['name','Product name','text',true],['slug','URL slug','text',true],['description','Description','textarea'],
-      ['audience','Audience','select',['men:Men','women:Women','unisex:Unisex']],['category_id','Category','category'],['collection','Collection','text'],
+      ['audience','Audience','select',['men:Men','women:Women','unisex:Unisex']],['category_id','Category','category'],['collection','Store collection','select',['regular:Regular','genz:GEN-Z','both:Both collections']],
       ['price','Selling price (INR)','number',true],['compare_at_price','MRP / compare price (INR)','number'],['stock','Stock quantity','number',true],
       ['sizes','Sizes (comma separated)','text'],['colors','Colours (comma separated)','text'],['images','Product images','files'],['is_active','Publish product','checkbox'],['is_featured','Featured product','checkbox']
     ]},
