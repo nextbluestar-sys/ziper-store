@@ -54,6 +54,38 @@
   .sidebar{gap:1px;padding-left:4px;padding-right:4px}
   .sidebar>.navbtn,.side-bottom a,.side-bottom #logoutBtn{min-width:54px;padding-left:5px;padding-right:5px}
 }
+
+/* ZIPER admin portal refinement */
+:root{--gold:#d8b76d;--bg:#f3f5f8}
+.sidebar{background:linear-gradient(180deg,#06192d,#09233a 70%,#06192d);box-shadow:8px 0 28px #06192d10}
+.side-logo{letter-spacing:-1.5px}
+.navbtn{transition:background .18s,transform .18s}
+.navbtn:hover{background:#ffffff12;transform:translateX(2px)}
+.navbtn.active{background:#ffffff18;box-shadow:inset 3px 0 var(--gold)}
+.topbar{backdrop-filter:blur(16px);background:#ffffffed;border-bottom:1px solid #e7ebf0}
+.content{max-width:1600px;margin:0 auto}
+.heading{margin-bottom:22px}
+.heading h1{letter-spacing:-.6px}
+.btn{transition:transform .16s,box-shadow .16s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px #071d3420}
+.stat,.panel{border:1px solid #e8edf2;box-shadow:0 5px 18px #0b294508}
+.stat{border-radius:15px}
+.panel{border-radius:15px}
+.data th{background:#f3f5f8;color:#66717d;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.data td{font-size:12px}
+.toolbar input{border-radius:9px;border:1px solid #e2e7ed;background:#fff;padding:12px 14px}
+.modal-box{border-radius:18px;box-shadow:0 24px 80px #06192d38}
+.modal-head{border-bottom:1px solid #edf0f3;padding-bottom:13px;margin-bottom:14px}
+.field input,.field select,.field textarea{border-radius:9px;border:1px solid #dfe5eb;padding:12px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #d8b76d66;border-color:#b28a3f}
+@media(max-width:760px){
+ .heading>.btn,.heading>div+button{width:100%;justify-content:center;min-height:46px}
+ .sidebar{background:#071d34}
+ .sidebar>.navbtn.active{background:#1c3955;box-shadow:none}
+ .content{padding-bottom:28px}
+ .data td,.data th{padding:11px 10px}
+ .modal-box{box-shadow:0 -12px 50px #06192d25}
+}
 </style></head><body>
 <section id="login" class="login"><div class="login-shell"><div class="login-card"><div class="brand-lockup"><div class="brand-mark">Z</div><div class="logo">ZIPER<small>STORE ADMINISTRATION</small></div></div><h1>Welcome back</h1><p class="sub">Sign in to manage products, campaigns and your storefront.</p><form id="loginForm" novalidate><div class="field"><label for="loginEmail">ADMIN EMAIL</label><input id="loginEmail" type="email" required autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Enter your admin email"></div><div class="field"><label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password"></div><button class="btn primary wide login-submit" type="submit">Sign in to dashboard <span aria-hidden="true">→</span></button><button class="reset-link" id="resetPasswordBtn" type="button">Forgot password? Send a reset link</button><div id="loginMsg" class="msg" role="status" aria-live="polite">Your secure admin sign-in</div></form><div class="secure-note"><span class="secure-dot"></span> Secure sign-in powered by Supabase</div></div><div class="login-foot">ZIPER STORE · ADMIN ACCESS ONLY</div></div></section>
 <div id="app" class="app"><aside class="sidebar"><div class="side-logo">ZIPER<small>STORE ADMIN</small></div><div class="side-caption">WORKSPACE</div>
@@ -106,7 +138,7 @@
   });
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.getElementById('loginMsg').textContent='Could not load the secure sign-in library. Check your internet connection.'"></script><script src="supabase-config.js?v=login-rebuild-1" onerror="document.getElementById('loginMsg').textContent='Store connection file could not load. Please refresh.'"></script><script src="admin.js?v=9998867" onerror="document.getElementById('loginMsg').textContent='Admin sign-in code could not load. Please refresh.'"></script><script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.getElementById('loginMsg').textContent='Could not load the secure sign-in library. Check your internet connection.'"></script><script src="supabase-config.js?v=login-rebuild-1" onerror="document.getElementById('loginMsg').textContent='Store connection file could not load. Please refresh.'"></script><script src="admin.js?v=8c1dec7" onerror="document.getElementById('loginMsg').textContent='Admin sign-in code could not load. Please refresh.'"></script><script>
 /* Touch-safe delegated handlers for all Add buttons. */
 document.addEventListener('click',function(event){var button=event.target.closest('[data-open-form]');if(!button)return;event.preventDefault();var type=button.getAttribute('data-open-form');if(typeof window.openForm==='function')window.openForm(type);else alert('Admin form code did not load. Refresh the page and try again.');});
 /* Independent login handler: captures the form before other scripts can swallow submission. */
