@@ -21,6 +21,39 @@
 .modal{position:fixed;inset:0;background:#06182bb0;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.open{display:flex}.modal-box{width:min(700px,100%);max-height:92vh;overflow:auto;background:white;border-radius:16px;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h2{margin:0;font-size:19px}.close{border:0;background:#eef1f5;border-radius:8px;width:34px;height:34px;font-size:20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.formgrid .full{grid-column:1/-1}.checkrow{display:flex;gap:9px;align-items:center;margin:10px 0}.checkrow input{width:auto}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{background:#fff8e7;border:1px solid #f1dfb0;border-radius:10px;padding:12px;color:#725514;font-size:12px;line-height:1.5;margin-bottom:16px}
 @media(max-width:900px){.sidebar{width:72px;padding:18px 8px}.side-logo{font-size:0;padding:0 10px}.side-logo:after{content:'Z';font-size:28px}.side-logo small,.side-caption,.navbtn .navlabel,.side-bottom .navlabel{display:none}.navbtn{text-align:center;padding:13px 4px}.navbtn span{width:auto}.main{margin-left:72px}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.login{padding:20px 15px}.login-card{border-radius:20px;padding:27px 22px}.brand-lockup{margin-bottom:25px}.logo{font-size:38px}.login-card h1{font-size:21px}.topbar{padding:0 14px;height:60px}.content{padding:17px 12px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:22px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.quick-grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.topright .email{display:none}}
+@media(max-width:760px){
+  .sidebar{position:fixed;inset:auto 0 0 0;width:100%;height:68px;padding:5px 7px calc(5px + env(safe-area-inset-bottom));display:flex;flex-direction:row;align-items:center;gap:3px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;box-shadow:0 -5px 22px #071d3420;z-index:30}
+  .side-logo,.side-caption{display:none}
+  .sidebar>.navbtn{flex:0 0 auto;min-width:58px;width:auto;height:56px;margin:0;padding:5px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;border-radius:9px;font-size:10px}
+  .sidebar>.navbtn span{width:auto;font-size:17px;line-height:19px}
+  .sidebar .navlabel{display:block!important;font-size:9px;line-height:11px}
+  .side-bottom{display:contents}
+  .side-bottom a,.side-bottom #logoutBtn{flex:0 0 auto;min-width:58px;width:auto;height:56px;margin:0;padding:5px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;border-radius:9px;font-size:10px}
+  .side-bottom a{color:#cbd5e1;text-decoration:none}
+  .side-bottom a:first-letter{font-size:17px}
+  .main{margin-left:0;min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .topbar{height:58px;padding:0 16px;position:sticky;top:0}
+  .topbar strong{font-size:15px}
+  .topright{gap:8px}.topright .email{display:none}
+  .content{padding:18px 14px 24px;max-width:none}
+  .heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:16px}
+  .heading h1{font-size:22px}.heading p{font-size:12px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .stat{padding:14px 12px;min-width:0}.stat small{font-size:11px}.stat strong{font-size:24px;margin:7px 0 3px}.stat span{font-size:10px;line-height:1.35}
+  .quick-grid{grid-template-columns:1fr;gap:10px}
+  .panel{padding:16px}.panel h2{font-size:15px}
+  .toolbar input{min-width:0;width:100%}.toolbar{width:100%}
+  .table-wrap{max-width:100%}.data{min-width:650px}
+  .formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}
+  .modal{padding:10px;align-items:flex-end}.modal-box{width:100%;max-height:88vh;border-radius:17px 17px 10px 10px;padding:18px}
+  .modal-actions{position:sticky;bottom:-18px;background:white;padding:12px 0 4px}
+}
+@media(max-width:380px){
+  .content{padding-left:11px;padding-right:11px}
+  .stats{gap:8px}.stat{padding:12px 10px}
+  .sidebar{gap:1px;padding-left:4px;padding-right:4px}
+  .sidebar>.navbtn,.side-bottom a,.side-bottom #logoutBtn{min-width:54px;padding-left:5px;padding-right:5px}
+}
 </style></head><body>
 <section id="login" class="login"><div class="login-shell"><div class="login-card"><div class="brand-lockup"><div class="brand-mark">Z</div><div class="logo">ZIPER<small>STORE ADMINISTRATION</small></div></div><h1>Welcome back</h1><p class="sub">Sign in to manage products, campaigns and your storefront.</p><form id="loginForm" novalidate><div class="field"><label for="loginEmail">ADMIN EMAIL</label><input id="loginEmail" type="email" required autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Enter your admin email"></div><div class="field"><label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password"></div><button class="btn primary wide login-submit" type="submit">Sign in to dashboard <span aria-hidden="true">→</span></button><button class="reset-link" id="resetPasswordBtn" type="button">Forgot password? Send a reset link</button><div id="loginMsg" class="msg" role="status" aria-live="polite">Your secure admin sign-in</div></form><div class="secure-note"><span class="secure-dot"></span> Secure sign-in powered by Supabase</div></div><div class="login-foot">ZIPER STORE · ADMIN ACCESS ONLY</div></div></section>
 <div id="app" class="app"><aside class="sidebar"><div class="side-logo">ZIPER<small>STORE ADMIN</small></div><div class="side-caption">WORKSPACE</div>
@@ -40,7 +73,7 @@
 <script>
 (function(){var form=document.getElementById('loginForm'),msg=document.getElementById('loginMsg'),btn=form&&form.querySelector('[type="submit"]');if(btn)btn.addEventListener('click',function(){if(msg&&msg.textContent==='Your secure admin sign-in')msg.textContent='Sign-in request received. Connecting…';});window.addEventListener('error',function(e){if(msg&&e.target&&e.target.tagName==='SCRIPT')msg.textContent='A sign-in component failed to load. Check your connection and refresh.';},true);})();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.getElementById('loginMsg').textContent='Could not load the secure sign-in library. Check your internet connection.'"></script><script src="supabase-config.js?v=login-rebuild-1" onerror="document.getElementById('loginMsg').textContent='Store connection file could not load. Please refresh.'"></script><script src="admin.js?v=login-fix-2" onerror="document.getElementById('loginMsg').textContent='Admin sign-in code could not load. Please refresh.'"></script><script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.getElementById('loginMsg').textContent='Could not load the secure sign-in library. Check your internet connection.'"></script><script src="supabase-config.js?v=login-rebuild-1" onerror="document.getElementById('loginMsg').textContent='Store connection file could not load. Please refresh.'"></script><script src="admin.js?v=mobile-dashboard-1" onerror="document.getElementById('loginMsg').textContent='Admin sign-in code could not load. Please refresh.'"></script><script>
 /* Independent login handler: captures the form before other scripts can swallow submission. */
 (function(){
   var form=document.getElementById('loginForm');
