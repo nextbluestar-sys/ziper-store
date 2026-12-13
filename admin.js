@@ -137,6 +137,7 @@
     window.scrollTo(0,0);
     return true;
   };
+  window.addEventListener('ziper:admin-view',event=>{const view=event.detail&&event.detail.view;const loaders={products:loadProducts,categories:loadCategories,banners:loadBanners,promotions:loadPromotions,settings:loadSettings};if(loaders[view])loaders[view]().catch(error=>console.error('ZIPER section load failed:',error));});
   async function count(table,filter){let q=client.from(table).select('*',{count:'exact',head:true});if(filter)q=filter(q);const {count,error}=await q;if(error)throw error;return count||0;}
   async function refreshDashboard(){
     try{const [p,o,b,low]=await Promise.all([count('products'),count('promotions',q=>q.eq('is_active',true)),count('banners',q=>q.eq('is_active',true)),count('products',q=>q.lte('stock',5))]);$('statProducts').textContent=p;$('statPromos').textContent=o;$('statBanners').textContent=b;$('statStock').textContent=low;}
